@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adjude<em>cat</em>.ro — Licitații Imobiliare. Primul. Mereu.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --white:#ffffff;
+  --off-white:#f7f8fc;
+  --light:#eef1f8;
+  --light-mid:#dde3f0;
+  --navy-deepest:#020d24;
+  --navy-deep:#071028;
+  --navy:#0d1f4e;
+  --navy-mid:#122562;
+  --navy-light:#1a3380;
+  --navy-surface:#1e3a8a;
+  --gold:#c9960c;
+  --gold-bright:#e8b020;
+  --gold-dark:#a07828;
+  --text-dark:#020d24;
+  --text-mid:#2a3d6e;
+  --text-soft:#5a6e99;
+  --text-dim:#9aa5c4;
+  --border:rgba(13,31,78,0.12);
+  --border-soft:rgba(13,31,78,0.07);
+  --green:#16a34a;
+  --red:#dc2626;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--white); color: var(--text-dark); font-family: 'Outfit', sans-serif; overflow-x: hidden; }
+
+body::before {
+  content:''; position:fixed; inset:0; z-index:1; pointer-events:none; opacity:0.018;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size:128px;
+}
+
+.deco-lines { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.deco-lines::before { content:''; position:absolute; top:0; left:50%; transform:translateX(-50%); width:1px; height:100%; background:linear-gradient(to bottom, transparent, rgba(13,31,78,0.07) 20%, rgba(13,31,78,0.07) 80%, transparent); }
+.deco-lines::after { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(13,31,78,0.04) 1px, transparent 1px),linear-gradient(90deg, rgba(13,31,78,0.04) 1px, transparent 1px); background-size:80px 80px; mask-image:radial-gradient(ellipse 60% 60% at 50% 40%, black, transparent); }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:20px 7%;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.logo { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:700; letter-spacing:0.04em; color:var(--navy-deepest); text-decoration:none; display:flex; align-items:center; gap:10px; }
+.logo-icon { width:32px; height:32px; background:var(--navy); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:16px; box-shadow:0 2px 12px rgba(13,31,78,0.2); }
+.logo-icon span { filter:invert(1); }
+.logo em { color:var(--navy-surface); font-style:italic; letter-spacing:0; }
+.nav-center { display:flex; align-items:center; gap:36px; }
+.nav-center a { font-size:13px; font-weight:500; letter-spacing:0.06em; color:var(--text-soft); text-decoration:none; text-transform:uppercase; transition:color 0.2s; position:relative; }
+.nav-center a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:var(--navy); transform:scaleX(0); transition:transform 0.2s; }
+.nav-center a:hover { color:var(--navy); }
+.nav-center a:hover::after { transform:scaleX(1); }
+.nav-cta { background:var(--navy); color:#fff; font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:11px 26px; border-radius:4px; text-decoration:none; box-shadow:0 4px 16px rgba(13,31,78,0.2); transition:all 0.3s; }
+.nav-cta:hover { background:var(--navy-light); transform:translateY(-2px); box-shadow:0 8px 24px rgba(13,31,78,0.3); }
+
+/* HERO */
+.hero {
+  position:relative; z-index:10; min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  text-align:center; padding:140px 7% 80px; overflow:hidden;
+  background: linear-gradient(180deg, #f0f4ff 0%, #ffffff 60%);
+}
+
+.hero-ring { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:700px; height:700px; border-radius:50%; border:1px solid rgba(13,31,78,0.06); pointer-events:none; }
+.hero-ring::before { content:''; position:absolute; inset:50px; border-radius:50%; border:1px solid rgba(13,31,78,0.04); }
+.hero-arc { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:700px; height:700px; border-radius:50%; border:1px solid transparent; border-top-color:rgba(13,31,78,0.3); border-right-color:rgba(13,31,78,0.1); animation:spin 14s linear infinite; pointer-events:none; }
+@keyframes spin { to { transform:translate(-50%,-50%) rotate(360deg); } }
+
+.hero-content { position:relative; z-index:2; max-width:880px; }
+
+.hero-eyebrow { display:inline-flex; align-items:center; gap:10px; margin-bottom:32px; opacity:0; animation:riseIn 0.8s 0.2s ease forwards; }
+.eyebrow-line { width:40px; height:1px; background:linear-gradient(90deg, transparent, var(--navy-mid)); }
+.eyebrow-line.r { background:linear-gradient(90deg, var(--navy-mid), transparent); }
+.eyebrow-text { font-size:11px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:var(--navy-mid); }
+.live-dot { width:6px; height:6px; border-radius:50%; background:var(--navy); box-shadow:0 0 6px rgba(13,31,78,0.4); animation:pulse-dot 2s infinite; }
+@keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(3rem,7.5vw,6rem); font-weight:700; line-height:1.02; margin-bottom:28px; color:var(--navy-deepest); opacity:0; animation:riseIn 0.8s 0.35s ease forwards; }
+.navy-word { color:var(--navy-surface); font-style:italic; }
+.dim-word { color:var(--text-dim); }
+
+.hero-sub { font-size:clamp(15px,2vw,18px); font-weight:300; color:var(--text-soft); line-height:1.8; max-width:580px; margin:0 auto 48px; opacity:0; animation:riseIn 0.8s 0.5s ease forwards; }
+.hero-sub strong { color:var(--navy); font-weight:600; }
+
+.hero-actions { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; opacity:0; animation:riseIn 0.8s 0.65s ease forwards; }
+
+.btn-primary { background:var(--navy); color:#fff; font-size:13px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:16px 42px; border-radius:4px; border:none; text-decoration:none; display:inline-block; cursor:pointer; box-shadow:0 4px 24px rgba(13,31,78,0.25); transition:all 0.3s; }
+.btn-primary:hover { background:var(--navy-light); transform:translateY(-3px); box-shadow:0 12px 36px rgba(13,31,78,0.35); }
+.btn-secondary { background:transparent; color:var(--text-mid); font-size:13px; font-weight:500; letter-spacing:0.08em; padding:16px 36px; border-radius:4px; border:1px solid var(--border); text-decoration:none; display:inline-flex; align-items:center; gap:10px; transition:all 0.3s; }
+.btn-secondary:hover { border-color:rgba(13,31,78,0.3); color:var(--navy); }
+
+@keyframes riseIn { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+/* SOURCES LOGO STRIP */
+.sources-strip { opacity:0; animation:riseIn 0.8s 0.8s ease forwards; margin-top:72px; padding-top:48px; border-top:1px solid var(--border-soft); }
+.strip-label { font-size:10px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-dim); margin-bottom:28px; }
+.strip-logos { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px; }
+.strip-logo { display:flex; align-items:center; justify-content:center; padding:10px 20px; background:var(--white); border:1px solid var(--border); border-radius:6px; font-size:12px; font-weight:700; letter-spacing:0.08em; color:var(--text-soft); text-transform:uppercase; transition:all 0.3s; white-space:nowrap; box-shadow:0 1px 4px rgba(13,31,78,0.05); }
+.strip-logo:hover { border-color:rgba(13,31,78,0.25); color:var(--navy); background:var(--off-white); box-shadow:0 4px 12px rgba(13,31,78,0.1); }
+.strip-logo span { font-size:16px; margin-right:6px; }
+
+/* SECTION COMMON */
+.section { position:relative; z-index:10; }
+.sec-label { display:inline-flex; align-items:center; gap:10px; font-size:10px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase; color:var(--navy-mid); margin-bottom:16px; }
+.sec-label::before,.sec-label::after { content:''; display:block; width:24px; height:1px; background:var(--navy-mid); opacity:0.4; }
+.sec-h { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3.4rem); font-weight:700; letter-spacing:-0.01em; line-height:1.1; margin-bottom:16px; color:var(--navy-deepest); }
+.sec-p { font-size:15px; font-weight:300; color:var(--text-soft); line-height:1.8; max-width:480px; margin-bottom:56px; }
+
+/* SOURCES GRID */
+.sources-wrap { padding:120px 7%; max-width:1300px; margin:0 auto; background:var(--white); }
+.sources-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; border:1px solid var(--border); border-radius:8px; overflow:hidden; background:var(--border); }
+.src-card { background:var(--white); padding:36px 32px; transition:background 0.3s; position:relative; overflow:hidden; }
+.src-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg, transparent, var(--navy), transparent); opacity:0; transition:opacity 0.3s; }
+.src-card:hover { background:var(--off-white); }
+.src-card:hover::before { opacity:1; }
+.src-num { font-family:'Cormorant Garamond',serif; font-size:48px; font-weight:700; line-height:1; color:rgba(13,31,78,0.06); margin-bottom:20px; transition:color 0.3s; }
+.src-card:hover .src-num { color:rgba(13,31,78,0.12); }
+.src-card h4 { font-size:15px; font-weight:600; letter-spacing:0.05em; margin-bottom:10px; color:var(--navy-deepest); }
+.src-card p { font-size:13px; font-weight:300; color:var(--text-soft); line-height:1.7; }
+.src-badge { display:inline-block; margin-top:16px; font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:3px 10px; border-radius:2px; background:rgba(13,31,78,0.06); color:var(--navy-mid); border:1px solid rgba(13,31,78,0.12); }
+
+/* FEATURES */
+.features-wrap { background:var(--off-white); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:120px 7%; }
+.features-inner { max-width:1300px; margin:0 auto; }
+.features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.feat-card { background:var(--white); border:1px solid var(--border); border-radius:6px; padding:36px; position:relative; overflow:hidden; transition:all 0.35s; box-shadow:0 1px 4px rgba(13,31,78,0.05); }
+.feat-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px; background:var(--navy); opacity:0; transition:opacity 0.35s; }
+.feat-card:hover { border-color:rgba(13,31,78,0.2); transform:translateY(-4px); box-shadow:0 16px 48px rgba(13,31,78,0.1); }
+.feat-card:hover::after { opacity:1; }
+.feat-number { font-family:'Cormorant Garamond',serif; font-size:60px; font-weight:700; line-height:1; color:rgba(13,31,78,0.05); position:absolute; top:20px; right:24px; transition:color 0.35s; }
+.feat-card:hover .feat-number { color:rgba(13,31,78,0.1); }
+.feat-icon { width:44px; height:44px; border-radius:6px; background:var(--navy); display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:20px; }
+.feat-card h3 { font-family:'Cormorant Garamond',serif; font-size:22px; font-weight:600; margin-bottom:12px; line-height:1.2; color:var(--navy-deepest); }
+.feat-card p { font-size:13px; font-weight:300; color:var(--text-soft); line-height:1.75; }
+
+/* PLANS */
+.plans-wrap { padding:120px 7%; max-width:1200px; margin:0 auto; background:var(--white); }
+.plans-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-top:56px; }
+
+.plan-card { background:var(--white); border:1px solid var(--border); border-radius:6px; padding:40px 36px; position:relative; transition:all 0.3s; box-shadow:0 1px 4px rgba(13,31,78,0.04); }
+.plan-card.featured { background:var(--navy-deepest); border-color:var(--navy); box-shadow:0 0 0 1px var(--navy),0 40px 80px rgba(13,31,78,0.25); z-index:1; }
+.plan-card.featured .plan-tier { color:#7aa7e8; }
+.plan-card.featured .plan-price { color:#fff; }
+.plan-card.featured .plan-price sup { color:#7aa7e8; }
+.plan-card.featured .plan-price sub { color:#7aa7e8; }
+.plan-card.featured .plan-divider { background:rgba(255,255,255,0.1); }
+.plan-card.featured .plan-desc { color:rgba(255,255,255,0.55); }
+.plan-card.featured .plan-list li { color:rgba(255,255,255,0.5); border-bottom-color:rgba(255,255,255,0.07); }
+.plan-card.featured .plan-list li.on { color:rgba(255,255,255,0.9); }
+.plan-card.featured .plan-list li.on .chk { color:#7aa7e8; }
+.plan-card.featured .plan-list li.off .chk { color:rgba(255,255,255,0.2); }
+
+.plan-star { position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:var(--navy); color:#fff; font-size:10px; font-weight:800; letter-spacing:0.15em; text-transform:uppercase; padding:5px 18px; border-radius:2px; white-space:nowrap; }
+.plan-tier { font-size:10px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--navy-mid); margin-bottom:20px; }
+.plan-price { font-family:'Cormorant Garamond',serif; font-size:56px; font-weight:700; line-height:1; letter-spacing:-0.02em; margin-bottom:6px; color:var(--navy-deepest); }
+.plan-price sup { font-size:22px; vertical-align:super; color:var(--navy-mid); }
+.plan-price sub { font-size:15px; color:var(--text-soft); font-weight:300; font-family:'Outfit',sans-serif; }
+.plan-divider { height:1px; background:var(--border); margin:20px 0; }
+.plan-desc { font-size:13px; font-weight:300; color:var(--text-soft); line-height:1.6; margin-bottom:24px; }
+.plan-list { list-style:none; margin-bottom:32px; }
+.plan-list li { font-size:13px; color:var(--text-soft); padding:8px 0; border-bottom:1px solid var(--border-soft); display:flex; align-items:flex-start; gap:10px; line-height:1.5; }
+.plan-list li:last-child { border-bottom:none; }
+.plan-list li.on { color:var(--text-dark); }
+.plan-list li.on .chk { color:var(--navy-mid); flex-shrink:0; margin-top:1px; }
+.plan-list li.off .chk { color:var(--text-dim); flex-shrink:0; }
+.plan-btn { display:block; width:100%; text-align:center; padding:14px 24px; border-radius:4px; border:none; cursor:pointer; font-family:'Outfit',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; transition:all 0.3s; }
+.plan-btn.outline { background:transparent; border:1px solid var(--border); color:var(--text-mid); }
+.plan-btn.outline:hover { border-color:var(--navy); color:var(--navy); }
+.plan-btn.navy { background:var(--white); border:1px solid var(--white); color:var(--navy-deepest); font-weight:800; }
+.plan-btn.navy:hover { background:var(--light); }
+.plan-btn.navy-dark { background:var(--navy); color:#fff; border:1px solid var(--navy); }
+.plan-btn.navy-dark:hover { background:var(--navy-light); transform:translateY(-2px); box-shadow:0 8px 24px rgba(13,31,78,0.25); }
+
+/* PAYMENT MODAL */
+.modal-overlay { display:none; position:fixed; inset:0; z-index:1000; background:rgba(2,13,36,0.6); backdrop-filter:blur(12px); align-items:center; justify-content:center; padding:20px; }
+.modal-overlay.open { display:flex; }
+.modal { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:44px; max-width:480px; width:100%; position:relative; box-shadow:0 40px 80px rgba(13,31,78,0.2); }
+.modal::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--navy); border-radius:12px 12px 0 0; }
+.modal-close { position:absolute; top:16px; right:20px; background:none; border:none; color:var(--text-dim); font-size:22px; cursor:pointer; transition:color 0.2s; }
+.modal-close:hover { color:var(--navy); }
+.modal-title { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:700; margin-bottom:6px; color:var(--navy-deepest); }
+.modal-sub { font-size:13px; color:var(--text-soft); margin-bottom:28px; }
+.modal-amount { font-family:'Cormorant Garamond',serif; font-size:42px; font-weight:700; color:var(--navy); margin-bottom:28px; }
+.modal-amount sub { font-size:16px; color:var(--text-soft); font-family:'Outfit',sans-serif; font-weight:300; }
+
+.form-row { margin-bottom:16px; }
+.form-row label { display:block; font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-dim); margin-bottom:8px; }
+.form-row input { width:100%; background:var(--off-white); border:1px solid var(--border); border-radius:6px; padding:12px 16px; color:var(--text-dark); font-family:'Outfit',sans-serif; font-size:14px; outline:none; transition:border-color 0.2s; }
+.form-row input:focus { border-color:var(--navy); }
+.form-row input::placeholder { color:var(--text-dim); }
+.form-2col { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+.netopia-badge { display:flex; align-items:center; justify-content:center; gap:8px; font-size:11px; color:var(--text-dim); margin:16px 0; }
+.netopia-badge::before,.netopia-badge::after { content:''; flex:1; height:1px; background:var(--border); }
+
+.pay-btn { width:100%; background:var(--navy); color:#fff; font-size:13px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:15px; border-radius:6px; border:none; cursor:pointer; box-shadow:0 4px 16px rgba(13,31,78,0.2); transition:all 0.3s; margin-top:8px; }
+.pay-btn:hover { background:var(--navy-light); transform:translateY(-2px); box-shadow:0 8px 28px rgba(13,31,78,0.3); }
+.secure-note { text-align:center; font-size:11px; color:var(--text-dim); margin-top:14px; }
+.secure-note span { color:var(--navy-mid); }
+
+/* CTA */
+.cta-wrap { position:relative; z-index:10; padding:120px 7%; text-align:center; overflow:hidden; background:var(--navy-deepest); }
+.cta-glow { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:800px; height:400px; background:radial-gradient(ellipse, rgba(26,51,128,0.6) 0%, transparent 65%); }
+.cta-inner { position:relative; z-index:2; max-width:640px; margin:0 auto; }
+.cta-ornament { font-family:'Cormorant Garamond',serif; font-size:80px; font-weight:700; line-height:1; color:rgba(255,255,255,0.04); margin-bottom:-20px; letter-spacing:0.1em; }
+.cta-inner h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(2.4rem,5vw,3.8rem); font-weight:700; letter-spacing:-0.01em; line-height:1.1; margin-bottom:18px; color:#fff; }
+.cta-inner p { font-size:16px; font-weight:300; color:rgba(255,255,255,0.55); line-height:1.8; margin-bottom:42px; }
+
+/* FOOTER */
+footer { position:relative; z-index:10; border-top:1px solid var(--border); padding:36px 7%; background:var(--white); }
+.footer-inner { max-width:1300px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; }
+.footer-copy { font-size:12px; font-weight:300; color:var(--text-dim); }
+.footer-sources { display:flex; gap:10px; flex-wrap:wrap; }
+.footer-sources span { font-size:10px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-dim); padding:3px 8px; border:1px solid var(--border); border-radius:2px; }
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  .features-grid{grid-template-columns:repeat(2,1fr);}
+  .sources-grid{grid-template-columns:repeat(2,1fr);}
+  .plans-grid{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto;}
+  .nav-center{display:none;}
+}
+@media(max-width:600px){
+  .features-grid{grid-template-columns:1fr;}
+  .sources-grid{grid-template-columns:1fr;}
+  .strip-logos{gap:8px;}
+}
+
+/* PIN MODAL */
+.pin-overlay { display:none; position:fixed; inset:0; z-index:9999; background:rgba(2,13,36,0.7); backdrop-filter:blur(16px); align-items:center; justify-content:center; }
+.pin-overlay.open { display:flex; }
+.pin-box { text-align:center; max-width:360px; width:100%; padding:44px 36px; background:var(--white); border:1px solid var(--border); border-radius:12px; position:relative; animation:riseIn 0.3s ease; box-shadow:0 40px 80px rgba(13,31,78,0.2); }
+.pin-box::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--navy); border-radius:12px 12px 0 0; }
+.pin-close { position:absolute; top:14px; right:18px; background:none; border:none; color:var(--text-dim); font-size:20px; cursor:pointer; transition:color 0.2s; }
+.pin-close:hover { color:var(--navy); }
+.pin-title { font-family:'Cormorant Garamond',serif; font-size:24px; font-weight:700; margin-bottom:6px; color:var(--navy-deepest); }
+.pin-sub { font-size:12px; color:var(--text-dim); margin-bottom:28px; letter-spacing:0.05em; }
+.pin-dots { display:flex; gap:14px; justify-content:center; margin-bottom:28px; }
+.pin-dot { width:13px; height:13px; border-radius:50%; border:2px solid var(--text-dim); background:transparent; transition:all 0.2s; }
+.pin-dot.filled { border-color:var(--navy); background:var(--navy); box-shadow:0 0 6px rgba(13,31,78,0.3); }
+.pin-pad { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.pin-key { padding:15px; border-radius:8px; border:1px solid var(--border); background:var(--off-white); color:var(--text-dark); font-family:'Outfit',sans-serif; font-size:20px; font-weight:500; cursor:pointer; transition:all 0.2s; user-select:none; }
+.pin-key:hover { background:var(--light); border-color:rgba(13,31,78,0.2); color:var(--navy); }
+.pin-key:active { transform:scale(0.94); }
+.pin-key.del { font-size:15px; color:var(--text-dim); }
+.pin-key.empty { pointer-events:none; background:transparent; border-color:transparent; }
+.pin-error { font-size:12px; color:var(--red); margin-top:14px; height:16px; }
+
+/* LIVE FEED TICKER */
+.live-feed { margin-top:32px; position:relative; }
+.live-feed-label { display:flex; align-items:center; gap:8px; margin-bottom:12px; justify-content:center; }
+.live-feed-label span { font-size:10px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-dim); }
+.feed-dot { width:7px; height:7px; border-radius:50%; background:var(--red); box-shadow:0 0 6px rgba(220,38,38,0.5); animation:blink-red 1s infinite; }
+@keyframes blink-red { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.feed-window {
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:8px;
+  height:280px;
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 2px 12px rgba(13,31,78,0.06);
+}
+.feed-window::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:60px;
+  background:linear-gradient(to bottom, var(--white), transparent);
+  z-index:2; pointer-events:none;
+}
+.feed-window::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:60px;
+  background:linear-gradient(to top, var(--white), transparent);
+  z-index:2; pointer-events:none;
+}
+.feed-track {
+  display:flex; flex-direction:column; gap:0;
+  animation:scrollFeed 45s linear infinite;
+}
+.feed-track:hover { animation-play-state:paused; }
+@keyframes scrollFeed {
+  0% { transform:translateY(0); }
+  100% { transform:translateY(-50%); }
+}
+.feed-item {
+  padding:12px 20px;
+  border-bottom:1px solid var(--border-soft);
+  display:flex; align-items:flex-start; gap:12px;
+  transition:background 0.2s;
+}
+.feed-item:hover { background:var(--off-white); }
+.feed-badge {
+  font-size:9px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase;
+  padding:3px 8px; border-radius:2px; white-space:nowrap; flex-shrink:0; margin-top:1px;
+}
+.badge-anaf { background:rgba(220,38,38,0.08); color:#b91c1c; border:1px solid rgba(220,38,38,0.2); }
+.badge-unej { background:rgba(13,31,78,0.07); color:var(--navy-mid); border:1px solid rgba(13,31,78,0.15); }
+.badge-banca { background:rgba(26,51,128,0.07); color:var(--navy-light); border:1px solid rgba(26,51,128,0.15); }
+.badge-bpi { background:rgba(90,110,153,0.08); color:var(--text-mid); border:1px solid rgba(90,110,153,0.2); }
+.feed-content { flex:1; min-width:0; }
+.feed-title { font-size:12px; font-weight:600; color:var(--text-dark); margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.feed-meta { font-size:11px; font-weight:300; color:var(--text-dim); display:flex; gap:12px; flex-wrap:wrap; }
+.feed-price { color:var(--navy); font-weight:700; }
+.feed-time { margin-left:auto; font-size:10px; color:var(--text-dim); white-space:nowrap; flex-shrink:0; }
+.feed-new { display:inline-block; font-size:9px; font-weight:800; letter-spacing:0.1em; color:var(--green); text-transform:uppercase; animation:fadeNew 0.5s ease; }
+@keyframes fadeNew { from{opacity:0;transform:scale(0.8)} to{opacity:1;transform:scale(1)} }
+</style>
+</head>
+<body>
+
+<div class="deco-lines"></div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-title" id="modalTitle">Activează abonamentul</div>
+    <div class="modal-sub" id="modalSub">Introdu datele cardului pentru plată securizată</div>
+    <div class="modal-amount" id="modalAmount">30 <sub>RON / lună</sub></div>
+
+    <div class="form-row">
+      <label>Număr card</label>
+      <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)">
+    </div>
+    <div class="form-2col">
+      <div class="form-row">
+        <label>Expiră</label>
+        <input type="text" placeholder="MM / AA" maxlength="7" oninput="formatExp(this)">
+      </div>
+      <div class="form-row">
+        <label>CVV</label>
+        <input type="text" placeholder="•••" maxlength="3">
+      </div>
+    </div>
+    <div class="form-row">
+      <label>Nume titular</label>
+      <input type="text" placeholder="ION POPESCU">
+    </div>
+
+    <div class="netopia-badge">Plată procesată securizat prin Netopia Payments</div>
+
+    <button class="pay-btn" onclick="simulatePay()">Plătește Acum →</button>
+    <div class="secure-note">🔒 Conexiune <span>SSL securizată</span> · Datele cardului nu sunt stocate</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo" onclick="openPinModal(event)">
+    <div class="logo-icon"><span>⚖</span></div><span>Adjude<em>cat</em></span>
+  </a>
+  <div class="nav-center">
+    <a href="#surse">Surse</a>
+    <a href="#functii">Funcții</a>
+    <a href="#preturi">Prețuri</a>
+  </div>
+  <a href="formular-inscriere.html" class="nav-cta">Înscrie-te Gratuit</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-ring"></div>
+  <div class="hero-arc"></div>
+  <div class="hero-content">
+
+    <div class="hero-eyebrow">
+      <span class="eyebrow-line"></span>
+      <span class="live-dot"></span>
+      <span class="eyebrow-text">Monitorizare în timp real · Licitații imobiliare</span>
+      <span class="live-dot"></span>
+      <span class="eyebrow-line r"></span>
+    </div>
+
+    <h1>
+      Primul la licitație.<br>
+      <span class="navy-word">Mereu înaintea</span>
+      <span class="dim-word"> concurenței.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Monitorizăm <strong>ANAF, executori judecătorești, bănci și instanțe</strong> simultan.<br>
+      Primești alerta pe Telegram în <strong>5 secunde</strong> — nu după ore.
+    </p>
+
+    <div class="hero-actions">
+      <a href="formular-inscriere.html" class="btn-primary">Începe Gratuit →</a>
+      <a href="#functii" class="btn-secondary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Vezi cum funcționează
+      </a>
+    </div>
+
+    <!-- SOURCE LOGOS STRIP -->
+    <div class="sources-strip">
+      <div class="strip-label">Date centralizate din</div>
+      <div class="strip-logos">
+        <div class="strip-logo"><span>🏛️</span>ANAF</div>
+        <div class="strip-logo"><span>⚖️</span>UNEJ</div>
+        <div class="strip-logo"><span>📋</span>BPI</div>
+        <div class="strip-logo">
+          <svg width="14" height="14" viewBox="0 0 40 14" style="margin-right:6px"><rect width="40" height="14" rx="2" fill="#E30613"/><text x="20" y="10" text-anchor="middle" font-size="8" font-weight="bold" fill="white" font-family="Arial">BCR</text></svg>BCR
+        </div>
+        <div class="strip-logo">
+          <svg width="14" height="14" viewBox="0 0 14 14" style="margin-right:6px"><circle cx="7" cy="7" r="7" fill="#0052A5"/><text x="7" y="10" text-anchor="middle" font-size="7" font-weight="bold" fill="white" font-family="Arial">BT</text></svg>Banca Transilvania
+        </div>
+        <div class="strip-logo">
+          <svg width="14" height="14" viewBox="0 0 14 14" style="margin-right:6px"><circle cx="7" cy="7" r="7" fill="#00843D"/><text x="7" y="10" text-anchor="middle" font-size="7" font-weight="bold" fill="white" font-family="Arial">BRD</text></svg>BRD
+        </div>
+        <div class="strip-logo">
+          <svg width="14" height="14" viewBox="0 0 14 14" style="margin-right:6px"><circle cx="7" cy="7" r="7" fill="#FFD700"/><text x="7" y="10" text-anchor="middle" font-size="6" font-weight="bold" fill="#003087" font-family="Arial">RF</text></svg>Raiffeisen
+        </div>
+        <div class="strip-logo"><span>🗺️</span>ANCPI</div>
+        <div class="strip-logo"><span>📂</span>Portal Just</div>
+      </div>
+
+      <!-- LIVE FEED -->
+      <div class="live-feed">
+        <div class="live-feed-label">
+          <span class="feed-dot"></span>
+          <span>Anunțuri detectate live · România</span>
+          <span class="feed-dot"></span>
+        </div>
+        <div class="feed-window">
+          <div class="feed-track" id="feedTrack"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section class="section" id="surse">
+  <div class="sources-wrap">
+    <div class="sec-label">Surse de date</div>
+    <h2 class="sec-h">Tot ce contează.<br>Dintr-un singur loc.</h2>
+    <p class="sec-p">Culegem date simultan din toate sursele oficiale și bancare, în timp real, fără să pierzi niciun anunț.</p>
+    <div class="sources-grid">
+      <div class="src-card"><div class="src-num">01</div><h4>ANAF</h4><p>Licitații bunuri sechestrate, executări fiscale și anunțuri oficiale de vânzare silită.</p><span class="src-badge">Oficial</span></div>
+      <div class="src-card"><div class="src-num">02</div><h4>UNEJ — Executori Judecătorești</h4><p>Anunțuri de la toți executorii judecătorești din România, centralizate automat.</p><span class="src-badge">Oficial</span></div>
+      <div class="src-card"><div class="src-num">03</div><h4>BPI — Insolvență</h4><p>Buletinul Procedurilor de Insolvență — imobile scoase la vânzare în cadrul procedurii.</p><span class="src-badge">Oficial</span></div>
+      <div class="src-card"><div class="src-num">04</div><h4>Bănci — BCR, BT, BRD, Raiffeisen</h4><p>Secțiunile de executări silite de la toate băncile majore din România.</p><span class="src-badge">Bancar</span></div>
+      <div class="src-card"><div class="src-num">05</div><h4>Portal Just — Instanțe</h4><p>Verificăm contestațiile și procesele pe dosarul de licitație înainte de a cumpăra.</p><span class="src-badge">Juridic</span></div>
+      <div class="src-card"><div class="src-num">06</div><h4>ANCPI Geoportal</h4><p>Conturul exact al terenului sau clădirii afișat pe hartă după numărul cadastral.</p><span class="src-badge">Cadastru</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-wrap" id="functii">
+  <div class="features-inner">
+    <div class="sec-label">Funcții exclusive</div>
+    <h2 class="sec-h">De ce aleg profesioniștii<br>Adjude<em>cat</em>.ro</h2>
+    <p class="sec-p">Instrumente construite specific pentru investitorii în licitații imobiliare. Nu un simplu agregator.</p>
+    <div class="features-grid">
+      <div class="feat-card"><div class="feat-number">01</div><div class="feat-icon">📄</div><h3>Motor OCR Inteligent</h3><p>Citește PDF-urile scanate prost și extrage automat Adresa, Prețul, Nr. Cadastral și Nr. Carte Funciară.</p></div>
+      <div class="feat-card"><div class="feat-number">02</div><div class="feat-icon">🛡️</div><h3>Sistemul Anti-Țeapă</h3><p>Verifică automat pe Portalul Instanțelor dacă există contestații sau litigii active pe dosar înainte să licitezi.</p></div>
+      <div class="feat-card"><div class="feat-number">03</div><div class="feat-icon">🗺️</div><h3>Hartă ANCPI Geoportal</h3><p>Conturul exact al terenului sau clădirii direct pe hartă — nu o adresă aproximativă.</p></div>
+      <div class="feat-card"><div class="feat-number">04</div><div class="feat-icon">📊</div><h3>Istoricul de Preț</h3><p>Arată dacă imobilul a mai fost la licitație și cu cât a scăzut prețul. Marja de negociere: 25–50%.</p></div>
+      <div class="feat-card"><div class="feat-number">05</div><div class="feat-icon">⚡</div><h3>Alerte Ultra-Rapide</h3><p>Notificare pe Telegram în secunda 5 după ce apare un anunț care respectă filtrele tale.</p></div>
+      <div class="feat-card"><div class="feat-number">06</div><div class="feat-icon">📋</div><h3>Extras CF — 25 RON</h3><p>Comandăm noi Extrasul de Carte Funciară prin ANCPI. Tu plătești 25 RON, noi ne ocupăm de tot.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="section" id="preturi">
+  <div class="plans-wrap">
+    <div class="sec-label">Prețuri</div>
+    <h2 class="sec-h">Alege planul potrivit</h2>
+    <p class="sec-p">Începe gratuit. Treci la Pro sau Expert când ești gata să câștigi mai mult.</p>
+
+    <div class="plans-grid">
+      <!-- Basic -->
+      <div class="plan-card">
+        <div class="plan-tier">Basic</div>
+        <div class="plan-price">Gratuit</div>
+        <div class="plan-divider"></div>
+        <p class="plan-desc">Intră în platformă fără niciun cost. Căutare manuală pe un oraș prestabilit.</p>
+        <ul class="plan-list">
+          <li class="on"><span class="chk">✦</span>Căutare manuală anunțuri</li>
+          <li class="on"><span class="chk">✦</span>1 alertă / săptămână</li>
+          <li class="on"><span class="chk">✦</span>Un oraș prestabilit</li>
+          <li class="off"><span class="chk">—</span>Alerte instant Telegram</li>
+          <li class="off"><span class="chk">—</span>Istoric prețuri</li>
+          <li class="off"><span class="chk">—</span>OCR & Hartă ANCPI</li>
+        </ul>
+        <a href="formular-inscriere.html" class="plan-btn outline">Înscrie-te Gratuit</a>
+      </div>
+
+      <!-- Pro -->
+      <div class="plan-card featured">
+        <div class="plan-star">⭐ Cel mai popular</div>
+        <div class="plan-tier">Pro</div>
+        <div class="plan-price"><sup>€</sup>10<sub> / lună</sub></div>
+        <div class="plan-divider"></div>
+        <p class="plan-desc">Alerte instant, 2 orașe la alegere și istoricul complet al prețurilor.</p>
+        <ul class="plan-list">
+          <li class="on"><span class="chk">✦</span>Date în timp real</li>
+          <li class="on"><span class="chk">✦</span>2 alerte instant / săptămână pe Telegram</li>
+          <li class="on"><span class="chk">✦</span>Două orașe preselectate</li>
+          <li class="on"><span class="chk">✦</span>Istoric complet prețuri</li>
+          <li class="on"><span class="chk">✦</span>Filtre avansate</li>
+        </ul>
+        <button class="plan-btn navy" onclick="openModal('Pro', '10 EUR / lună', 'Abonament Pro — alerte instant, 2 orașe')">Activează Pro →</button>
+      </div>
+
+      <!-- Expert -->
+      <div class="plan-card">
+        <div class="plan-tier">Expert</div>
+        <div class="plan-price"><sup>€</sup>30<sub> / lună</sub></div>
+        <div class="plan-divider"></div>
+        <p class="plan-desc">Toate funcțiile. OCR, Anti-Țeapă, Geoportal și Extras CF incluse.</p>
+        <ul class="plan-list">
+          <li class="on"><span class="chk">✦</span>Tot din planul Pro</li>
+          <li class="on"><span class="chk">✦</span>OCR PDF-uri inteligent</li>
+          <li class="on"><span class="chk">✦</span>Hartă ANCPI Geoportal</li>
+          <li class="on"><span class="chk">✦</span>Sistem Anti-Țeapă</li>
+          <li class="on"><span class="chk">✦</span>Verificare Portal Just</li>
+          <li class="on"><span class="chk">✦</span>Extras CF direct ANCPI — 25 RON / extras</li>
+        </ul>
+        <button class="plan-btn navy-dark" onclick="openModal('Expert', '30 EUR / lună', 'Abonament Expert — toate funcțiile')">Activează Expert</button>
+      </div>
+    </div>
+
+    <!-- CF standalone -->
+    <div style="margin-top:40px; background:var(--off-white); border:1px solid var(--border); border-radius:8px; padding:28px 36px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;">
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--navy-mid);margin-bottom:8px;">Serviciu separat</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;margin-bottom:6px;color:var(--navy-deepest);">Extras de Carte Funciară</div>
+        <div style="font-size:13px;font-weight:300;color:var(--text-soft);">Comandăm noi extrasul CF prin ANCPI. Primit în 24–48h. Fără să te deplasezi.</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;color:var(--navy);">25 <span style="font-size:18px;color:var(--text-soft);font-family:'Outfit',sans-serif;font-weight:300;">RON</span></div>
+        <button class="plan-btn navy-dark" style="margin-top:10px;padding:12px 28px;" onclick="openModal('Extras CF', '25 RON', 'Comandă Extras de Carte Funciară prin ANCPI')">Comandă Acum →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-wrap">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+    <div class="cta-ornament">A</div>
+    <h2>Primul la licitație.<br>De mâine dimineață.</h2>
+    <a href="formular-inscriere.html" class="btn-primary" style="display:inline-block;">Începe Gratuit →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="logo" style="font-size:20px;">
+      <div class="logo-icon" style="width:28px;height:28px;font-size:14px;"><span>⚖</span></div><span>Adjude<em>cat</em>.ro</span></a>
+    <span class="footer-copy"><a href="admin.html" style="color:inherit;text-decoration:none;opacity:0.25;transition:opacity 0.3s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.25'" title="">©</a> 2025 Adjude<em>cat</em>.ro — Toate drepturile rezervate.</span>
+    <div class="footer-sources">
+      <span>ANAF</span><span>UNEJ</span><span>BPI</span><span>BCR</span><span>BT</span><span>BRD</span><span>Raiffeisen</span><span>Portal Just</span><span>ANCPI</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function openModal(plan, amount, desc) {
+  document.getElementById('modalTitle').textContent = 'Activează ' + plan;
+  document.getElementById('modalSub').textContent = desc;
+  document.getElementById('modalAmount').textContent = amount;
+  document.getElementById('payModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('payModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('payModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+function formatCard(el) {
+  let v = el.value.replace(/\D/g,'').substring(0,16);
+  el.value = v.replace(/(.{4})/g,'$1 ').trim();
+}
+function formatExp(el) {
+  let v = el.value.replace(/\D/g,'').substring(0,4);
+  if (v.length >= 2) v = v.substring(0,2) + ' / ' + v.substring(2);
+  el.value = v;
+}
+function simulatePay() {
+  const btn = document.querySelector('.pay-btn');
+  btn.textContent = 'Se procesează...';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = '✓ Plată efectuată cu succes!';
+    btn.style.background = '#16a34a';
+    setTimeout(() => { closeModal(); btn.textContent = 'Plătește Acum →'; btn.disabled = false; btn.style.background = ''; }, 2000);
+  }, 1800);
+}
+</script>
+
+<!-- PIN MODAL -->
+<div class="pin-overlay" id="pinOverlay">
+  <div class="pin-box">
+    <button class="pin-close" onclick="closePinModal()">×</button>
+    <div class="pin-title">Adjudecat</div>
+    <div class="pin-sub">ACCES ADMINISTRARE</div>
+    <div class="pin-dots">
+      <div class="pin-dot" id="pd0"></div>
+      <div class="pin-dot" id="pd1"></div>
+      <div class="pin-dot" id="pd2"></div>
+      <div class="pin-dot" id="pd3"></div>
+      <div class="pin-dot" id="pd4"></div>
+    </div>
+    <div class="pin-pad">
+      <button class="pin-key" onclick="navPinPress('1')">1</button>
+      <button class="pin-key" onclick="navPinPress('2')">2</button>
+      <button class="pin-key" onclick="navPinPress('3')">3</button>
+      <button class="pin-key" onclick="navPinPress('4')">4</button>
+      <button class="pin-key" onclick="navPinPress('5')">5</button>
+      <button class="pin-key" onclick="navPinPress('6')">6</button>
+      <button class="pin-key" onclick="navPinPress('7')">7</button>
+      <button class="pin-key" onclick="navPinPress('8')">8</button>
+      <button class="pin-key" onclick="navPinPress('9')">9</button>
+      <button class="pin-key empty"></button>
+      <button class="pin-key" onclick="navPinPress('0')">0</button>
+      <button class="pin-key del" onclick="navPinDel()">⌫</button>
+    </div>
+    <div class="pin-error" id="pinError"></div>
+  </div>
+</div>
+
+<script>
+let navPin = '';
+function openPinModal(e) { e.preventDefault(); document.getElementById('pinOverlay').classList.add('open'); document.body.style.overflow='hidden'; navPin=''; updateNavDots(); }
+function closePinModal() { document.getElementById('pinOverlay').classList.remove('open'); document.body.style.overflow=''; navPin=''; updateNavDots(); document.getElementById('pinError').textContent=''; }
+function navPinPress(d) {
+  if(navPin.length>=5) return;
+  navPin+=d; updateNavDots();
+  if(navPin.length===5) checkNavPin();
+}
+function navPinDel() { navPin=navPin.slice(0,-1); updateNavDots(); document.getElementById('pinError').textContent=''; }
+function updateNavDots() { for(let i=0;i<5;i++) document.getElementById('pd'+i).classList.toggle('filled',i<navPin.length); }
+function checkNavPin() {
+  if(navPin==='90535') { window.location.href='admin.html'; }
+  else {
+    document.getElementById('pinError').textContent='PIN incorect. Încearcă din nou.';
+    document.querySelectorAll('.pin-dot').forEach(d=>{d.style.borderColor='#dc2626';d.style.background='rgba(220,38,38,0.15)';});
+    setTimeout(()=>{ navPin=''; updateNavDots(); document.querySelectorAll('.pin-dot').forEach(d=>{d.style.borderColor='';d.style.background='';});},900);
+  }
+}
+document.getElementById('pinOverlay').addEventListener('click',function(e){if(e.target===this)closePinModal();});
+document.addEventListener('keydown',function(e){
+  if(!document.getElementById('pinOverlay').classList.contains('open')) return;
+  if(e.key>='0'&&e.key<='9') navPinPress(e.key);
+  if(e.key==='Backspace') navPinDel();
+  if(e.key==='Escape') closePinModal();
+});
+</script>
+
+<script>
+const feedMessages = [
+  { badge:'anaf', type:'ANAF', title:'Apartament 3 camere, str. Mihai Viteazu 14', city:'Cluj-Napoca', price:'87.500 RON', time:'acum 12s', new:true },
+  { badge:'unej', type:'UNEJ', title:'Teren intravilan 820 mp, com. Balotești', city:'Ilfov', price:'45.000 RON', time:'acum 28s', new:false },
+  { badge:'banca', type:'BCR', title:'Garsonieră, Bd. Unirii bl. 14 sc. 2', city:'București', price:'62.000 RON', time:'acum 41s', new:false },
+  { badge:'bpi', type:'BPI', title:'Spațiu comercial parter 180 mp', city:'Timișoara', price:'210.000 RON', time:'acum 1 min', new:false },
+  { badge:'unej', type:'UNEJ', title:'Casă individuală P+1, str. Florilor 8', city:'Brașov', price:'135.000 RON', time:'acum 2 min', new:false },
+  { badge:'anaf', type:'ANAF', title:'Apartament 2 camere, cart. Mărăști', city:'Cluj-Napoca', price:'74.200 RON', time:'acum 3 min', new:false },
+  { badge:'banca', type:'BRD', title:'Teren extravilan 5.200 mp', city:'Iași', price:'18.500 RON', time:'acum 4 min', new:false },
+  { badge:'unej', type:'UNEJ', title:'Apartament 4 camere, Calea Victoriei', city:'București', price:'320.000 RON', time:'acum 5 min', new:false },
+  { badge:'bpi', type:'BPI', title:'Hală industrială 640 mp + teren', city:'Ploiești', price:'185.000 RON', time:'acum 6 min', new:false },
+  { badge:'banca', type:'BT', title:'Apartament 2 camere, str. Decebal 22', city:'Oradea', price:'58.300 RON', time:'acum 8 min', new:false },
+  { badge:'anaf', type:'ANAF', title:'Teren construcții 1.200 mp, zona Nord', city:'Sibiu', price:'96.000 RON', time:'acum 9 min', new:false },
+  { badge:'unej', type:'UNEJ', title:'Apartament 1 cameră, bl. C4 sc. A ap. 7', city:'Constanța', price:'41.500 RON', time:'acum 11 min', new:false },
+  { badge:'banca', type:'Raiffeisen', title:'Vilă P+M 280 mp, cart. Andrei Mureșanu', city:'Cluj-Napoca', price:'475.000 RON', time:'acum 13 min', new:false },
+  { badge:'bpi', type:'BPI', title:'Depozit 900 mp, zona industrială vest', city:'Arad', price:'145.000 RON', time:'acum 15 min', new:false },
+  { badge:'anaf', type:'ANAF', title:'Apartament 3 camere, Bd. Republicii 44', city:'Bacău', price:'68.000 RON', time:'acum 17 min', new:false },
+];
+
+function buildFeedItem(msg) {
+  return `<div class="feed-item">
+    <span class="feed-badge badge-${msg.badge}">${msg.type}</span>
+    <div class="feed-content">
+      <div class="feed-title">${msg.title} ${msg.new ? '<span class="feed-new">● NOU</span>' : ''}</div>
+      <div class="feed-meta">
+        <span>📍 ${msg.city}</span>
+        <span class="feed-price">${msg.price}</span>
+      </div>
+    </div>
+    <span class="feed-time">${msg.time}</span>
+  </div>`;
+}
+
+function initFeed() {
+  const track = document.getElementById('feedTrack');
+  if (!track) return;
+  const all = [...feedMessages, ...feedMessages];
+  track.innerHTML = all.map(buildFeedItem).join('');
+}
+
+let newIdx = 0;
+function addNewMessage() {
+  const track = document.getElementById('feedTrack');
+  if (!track) return;
+  const cities = ['București','Cluj-Napoca','Timișoara','Iași','Brașov','Constanța','Sibiu','Craiova','Oradea','Galați'];
+  const types = [
+    {badge:'anaf',type:'ANAF'},{badge:'unej',type:'UNEJ'},
+    {badge:'banca',type:'BCR'},{badge:'banca',type:'BT'},
+    {badge:'bpi',type:'BPI'},{badge:'banca',type:'BRD'}
+  ];
+  const streets = ['str. Libertății','Bd. Decebal','str. Mihai Eminescu','cart. Florești','Calea Dorobanților','str. Victoriei','Bd. 1 Decembrie'];
+  const prices = ['38.500','52.000','74.000','89.000','112.000','145.000','67.500','93.000','210.000','48.500'];
+  const t = types[newIdx % types.length];
+  const city = cities[Math.floor(Math.random()*cities.length)];
+  const street = streets[Math.floor(Math.random()*streets.length)];
+  const price = prices[Math.floor(Math.random()*prices.length)];
+  newIdx++;
+
+  track.querySelectorAll('.feed-new').forEach(el => el.remove());
+
+  const newItem = document.createElement('div');
+  newItem.innerHTML = buildFeedItem({badge:t.badge,type:t.type,title:`Imobil ${street} nr.${Math.floor(Math.random()*99)+1}`,city,price:price+' RON',time:'acum',new:true});
+  const firstChild = newItem.firstChild;
+  firstChild.style.opacity = '0';
+  firstChild.style.transform = 'translateY(-8px)';
+  firstChild.style.transition = 'all 0.4s ease';
+  track.insertBefore(firstChild, track.firstChild);
+  requestAnimationFrame(() => {
+    firstChild.style.opacity = '1';
+    firstChild.style.transform = 'translateY(0)';
+  });
+
+  while (track.children.length > 30) track.removeChild(track.lastChild);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initFeed();
+  setInterval(addNewMessage, 5000);
+});
+</script>
+</body>
+</html>
